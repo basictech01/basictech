@@ -1,14 +1,16 @@
 ---
-title: "How We Moved a Live Python Search API to Go, and 1.7 Million Rows With It, on One Small Server"
+title: "How We Moved a Live Python Search API to Go, and 1.7 Million Rows to a New Database"
 date: "2026-12-24"
-excerpt: "One rule kept the migration safe: the Go version must give the same answer as Python, byte for byte. A typical search went from 245 ms to 104 ms on one small server, while we moved 1.7 million rows and changed hosting vendors twice."
+excerpt: "One rule kept the migration safe: the Go version must give the same answer as Python, byte for byte. A typical search went from 245 ms to 104 ms on the same server, while we moved 1.7 million rows to a managed database and changed hosting vendors twice."
 tags: ["go", "python", "migration", "search", "postgres"]
 author: "Basic Tech"
 ---
 
+![A typical search went from 245 ms to 104 ms on the same server: twice the searches a second, about 80 ms live, and 1.7 million rows moved without pausing updates.](/posters/blog-python-to-go-search.png)
+
 A mechanic needs a clutch plate. They type the request or say it aloud, often in Hindi, Gujarati or a mix of languages, and often misspelt. Our job is to give them the right part for the right bike.
 
-We run the search and the chat assistant that do this. The catalog has about 9,000 products and about 2,200 vehicle entries. The system is built for an app whose users make about 1.25 lakh (125,000) searches a month.
+We run the search and the chat assistant that do this. The catalog has about 9,000 products and about 2,200 vehicle entries. The system is built for an app whose users make about 1.5 lakh (150,000) searches a month.
 
 This is the story of how we moved that search from Python to Go, and its data to a new database, while also changing our hosting vendor twice.
 

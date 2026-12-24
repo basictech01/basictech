@@ -908,14 +908,14 @@ export const PROJECTS: Project[] = [
     caseStudyTitle: "Moving a Live AI Search API from Python to Go — Byte for Byte, With No Pause in Updates",
     summary: "Multilingual AI parts search for Partnr's mechanics: typical search cut from ~245 ms to ~104 ms, 2× throughput, and 1.7M rows migrated across vendors without stopping updates.",
     caseStudy: {
-      overview: "Searchex is our custom search platform for Indian industries. For Partnr, a two-wheeler aftermarket platform, it powers the search and chat assistant mechanics use to find the right part for the right bike — typed or spoken, often in Hindi, Gujarati or a mix of languages, and often misspelt. The catalog covers about 9,000 products and 2,200 vehicle entries, for an app whose users make about 1.25 lakh searches a month.",
+      overview: "Searchex is our custom search platform for Indian industries. For Partnr, a two-wheeler aftermarket platform, it powers the search and chat assistant mechanics use to find the right part for the right bike — typed or spoken, often in Hindi, Gujarati or a mix of languages, and often misspelt. The catalog covers about 9,000 products and 2,200 vehicle entries, for an app whose users make about 1.5 lakh searches a month.",
       challenge: "Search felt slow. Measurement showed two separate problems: the AI model took about 35 ms per query, and around 120 ms per search was spent in ordinary Python code outside the model. At the same time, the system had to move hosting vendor twice and migrate its database into managed Postgres — while stock and price updates kept arriving all day.",
       keyConstraints: [
         "Search results must stay exactly the same — no regressions for live users.",
         "Stock and price updates could never be paused during migrations.",
         "Multilingual input: Hindi, Gujarati, Hinglish, transliteration and misspellings.",
         "Customer text must stay out of test reports and debugging.",
-        "Run on one small server with a single small GPU.",
+        "Run the search on one server with a single GPU.",
       ],
       approach: "We tuned how the model runs on the GPU (35 ms → 10.7 ms per query, with bit-identical output) and ported the non-AI search logic, answers, login and update handling from Python to Go, keeping the model and chat assistant in Python behind Go. The rule was strict: Python is the reference and Go must return the same output, byte for byte; one mismatch stops the merge. Claude helped port the code, write the comparison tests, review the port line by line and hunt for edge cases — but the judge was always the automated comparison, never a person or an AI.",
       approachItems: [
