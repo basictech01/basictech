@@ -31,7 +31,7 @@ const BlogPost: React.FC = () => {
           url: `https://basictech.in/blog/${slug}`,
         }}
       />
-      <div className="relative container mx-auto px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 2xl:px-12 max-w-3xl">
+      <div className="relative container mx-auto px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <Link to="/blog" className="text-sm text-slate-500 hover:text-brand-blue transition-colors">← All posts</Link>
         <header className="mt-10 mb-12">
           {tags.length > 0 && (
