@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 
 export interface Frontmatter {
   title: string;
+  highlight?: string; // the end of the title, shown in blue
   date: string;       // ISO 'YYYY-MM-DD'
   excerpt: string;
   tags?: string[];
