@@ -20,6 +20,14 @@ describe('BlogPost', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Harness Loops, Agents, and Skills/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'The simple analogy' })).toBeInTheDocument(); // from the MDX body
   });
+  it('shows the end of the title in blue and the numbers of the migration post', () => {
+    renderAt('/blog/python-to-go-live-search-migration');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'How We Moved a Live Python Search API to Go, and 1.7 Million Rows to a New Database',
+    );
+    expect(screen.getByText('and 1.7 Million Rows to a New Database')).toHaveClass('text-brand-blue');
+    expect(screen.getByRole('region', { name: 'The migration in numbers' })).toHaveTextContent('2.4× faster');
+  });
   it('redirects an unknown slug to /blog', () => {
     renderAt('/blog/nope');
     expect(screen.getByText('blog index')).toBeInTheDocument();
