@@ -2,20 +2,18 @@
 title: "How We Moved a Live Python Search API to Go, and 1.7 Million Rows to a New Database"
 highlight: "and 1.7 Million Rows to a New Database"
 date: "2026-12-24"
-excerpt: "One rule kept the migration safe: the Go version must give the same answer as Python, byte for byte. A typical search went from 245 ms to 104 ms on the same server, while we moved 1.7 million rows to a managed database and changed hosting vendors twice."
+excerpt: "One rule kept the migration safe: the Go version must give the same answer as Python, byte for byte, while we changed hosting vendors twice."
 tags: ["go", "python", "migration", "search", "postgres"]
 author: "Basic Tech"
 ---
 
-import { MigrationHighlights } from '../../components/blog/MigrationHighlights';
+import { MigrationHighlights, NumberedCards } from '../../components/blog/MigrationHighlights';
 
 <MigrationHighlights />
 
 A mechanic needs a clutch plate. They type the request or say it aloud, often in Hindi, Gujarati or a mix of languages, and often misspelt. Our job is to give them the right part for the right bike.
 
 We run the search and the chat assistant that do this. The catalog has about 9,000 products and about 2,200 vehicle entries. The system is built for an app whose users make about 1.5 lakh (150,000) searches a month.
-
-This is the story of how we moved that search from Python to Go, and its data to a new database, while also changing our hosting vendor twice.
 
 ## Two slow parts, not one
 
@@ -89,6 +87,7 @@ We never took its word that something was correct. An AI can write code that loo
 
 We measured on one server, with 8 processors, 32 GB of memory and one small GPU. Here is the whole way, from the start to today.
 
+<div className="rounded-2xl border border-slate-200 px-6 [&_table]:my-3">
 <table>
   <thead>
     <tr><th></th><th>Typical search</th></tr>
@@ -100,12 +99,11 @@ We measured on one server, with 8 processors, 32 GB of memory and one small GPU.
     <tr><td><strong>Live today, while the user is typing</strong></td><td><strong>about 80 ms</strong></td></tr>
   </tbody>
 </table>
+</div>
 
 The first three rows are the same test on the same server. The last one is the middle value of about 3,600 real searches on the live system. All are times on our server, without the way over the internet.
 
-With the same faster model, the server went from 14 searches a second in Python to 30 in Go.
-
-That is more than twice the searches on the same machine. The Go image is 23 MB.
+With the same faster model, the server went from 14 searches a second in Python to 30 in Go. The Go image is 23 MB.
 
 ## Two vendors in three days, without a pause
 
@@ -124,8 +122,8 @@ So we did not let that happen. By the second move, this was our routine:
 5. Only then change the address, and let the world catch up in its own time.
 
 ```
-late phones  ->  old server  ->  passes it on  ->  new server  ->  one database
-new phones   ------------------------------------>  new server  ->  one database
+late phones  ->  old server  ->  new server  ->  one database
+new phones   ----------------->  new server  ->  one database
 ```
 
 After the first move we checked that the old server held nothing the new one did not have. Nobody had to stop sending updates for either move.
@@ -158,14 +156,14 @@ We had put great care into proving that the answers were the same. The gaps came
 
 ## What we would tell another team
 
-**Measure before you choose.** The numbers showed two slow parts, and each needed a different fix.
-
-**Move only what needs to move.** The AI parts are still in Python, and that is fine.
-
-**Do not improve while you port.** Keep the two jobs apart, and each becomes easier to check.
-
-**Make the data repairable.** Make updates safe to repeat, and have a way to correct what was missed.
-
-**Let the old server forward.** It is the simplest way to change servers without two versions of the truth.
-
-**Plan the restart as carefully as the code.** That is our next step.
+<NumberedCards
+  className="grid-cols-1 sm:grid-cols-2"
+  items={[
+    { title: 'Measure before you choose', text: 'The numbers showed two slow parts, and each needed a different fix.' },
+    { title: 'Move only what needs to move', text: 'The AI parts are still in Python, and that is fine.' },
+    { title: 'Do not improve while you port', text: 'Keep the two jobs apart, and each becomes easier to check.' },
+    { title: 'Make the data repairable', text: 'Make updates safe to repeat, and have a way to correct what was missed.' },
+    { title: 'Let the old server forward', text: 'It is the simplest way to change servers without two versions of the truth.' },
+    { title: 'Plan the restart as carefully as the code', text: 'That is our next step.' },
+  ]}
+/>

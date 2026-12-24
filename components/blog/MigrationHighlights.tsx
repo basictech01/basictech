@@ -13,6 +13,19 @@ const INSIDE = [
   { title: '1.7M rows, live', text: 'COPY first, 34 indexes later, count both sides' },
 ];
 
+/** Numbered cards; className sets the columns. */
+export const NumberedCards: React.FC<{ items: { title: string; text: string }[]; className: string }> = ({ items, className }) => (
+  <ol className={`not-prose mt-4 grid gap-4 ${className}`}>
+    {items.map(({ title, text }, i) => (
+      <li key={title} className="rounded-2xl bg-slate-50 p-4">
+        <span className="font-mono text-xs text-brand-blue">0{i + 1}</span>
+        <p className="mt-1 text-sm font-semibold text-slate-900">{title}</p>
+        <p className="mt-1 text-sm leading-relaxed text-slate-500">{text}</p>
+      </li>
+    ))}
+  </ol>
+);
+
 /** The numbers of the Python-to-Go post, shown above its text. */
 export const MigrationHighlights: React.FC = () => (
   <section aria-label="The migration in numbers" className="not-prose mb-12">
@@ -54,14 +67,6 @@ export const MigrationHighlights: React.FC = () => (
     </p>
 
     <h2 className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-slate-400">What’s inside</h2>
-    <ol className="mt-4 grid grid-cols-1 gap-4 xs:grid-cols-2 md:grid-cols-4">
-      {INSIDE.map(({ title, text }, i) => (
-        <li key={title} className="rounded-2xl bg-slate-50 p-4">
-          <span className="font-mono text-xs text-brand-blue">0{i + 1}</span>
-          <p className="mt-1 text-sm font-semibold text-slate-900">{title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-500">{text}</p>
-        </li>
-      ))}
-    </ol>
+    <NumberedCards items={INSIDE} className="grid-cols-1 xs:grid-cols-2 md:grid-cols-4" />
   </section>
 );
