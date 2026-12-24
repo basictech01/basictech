@@ -915,7 +915,7 @@ export const PROJECTS: Project[] = [
         "Stock and price updates could never be paused during migrations.",
         "Multilingual input: Hindi, Gujarati, Hinglish, transliteration and misspellings.",
         "Customer text must stay out of test reports and debugging.",
-        "Run on one small server with a single small GPU.",
+        "Run the search on one server with a single GPU.",
       ],
       approach: "We tuned how the model runs on the GPU (35 ms → 10.7 ms per query, with bit-identical output) and ported the non-AI search logic, answers, login and update handling from Python to Go, keeping the model and chat assistant in Python behind Go. The rule was strict: Python is the reference and Go must return the same output, byte for byte; one mismatch stops the merge. Claude helped port the code, write the comparison tests, review the port line by line and hunt for edge cases — but the judge was always the automated comparison, never a person or an AI.",
       approachItems: [
