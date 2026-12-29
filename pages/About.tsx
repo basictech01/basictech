@@ -54,33 +54,15 @@ const About: React.FC = () => {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div>
-            <h2 className="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-4">The company</h2>
-            <dl className="space-y-3 text-sm text-slate-700">
-              <Row label="Legal entity" value={`${COMPANY.legalName} (${COMPANY.constitution})`} />
-              <Row label="Brands" value={`${COMPANY.brand} (technology) · ${COMPANY.sisterBrand.name} (${COMPANY.sisterBrand.focus})`} />
-              <Row label="LLPIN" value={COMPANY.llpin} />
-              <Row label="GSTIN" value={COMPANY.gstin} />
-              <Row label="MSME (Udyam)" value={COMPANY.udyam} />
-              <Row label="Incorporated" value="19 November 2023" />
-              <Row label="Registered office" value={COMPANY.addressSingleLine} />
-            </dl>
-          </div>
-          <div>
-            <h2 className="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-4">Leadership</h2>
-            <ul className="space-y-4">
-              {COMPANY.partners.map((name) => (
-                <li key={name} className="border-l-2 border-brand-blue pl-4">
-                  <p className="text-base font-semibold text-slate-900">{name}</p>
-                  <p className="text-sm text-slate-500">Designated Partner</p>
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-slate-600 font-light mt-6">
-              Meet the engineers behind the work on our <Link to="/team" className="text-brand-blue hover:underline">team page</Link>.
-            </p>
-          </div>
+        <div className="mt-16 max-w-2xl">
+          <h2 className="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-4">The company</h2>
+          <dl className="space-y-3 text-sm text-slate-700">
+            <Row label="Legal entity" value={`${COMPANY.legalName} (${COMPANY.constitution})`} />
+            <Row label="LLPIN" value={COMPANY.llpin} />
+            <Row label="GSTIN" value={COMPANY.gstin} />
+            <Row label="MSME (Udyam)" value={COMPANY.udyam} />
+            <Row label="Registered office" value={COMPANY.addressSingleLine} />
+          </dl>
         </div>
 
         <div className="mt-16">
